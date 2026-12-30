@@ -6,7 +6,7 @@ on:
     - cron: "47 12 * * *"   # 21:47 KST: 국내장 마감 후, 월가 개장 전 리포트 시간대
   push:
     branches: [main]
-    paths: [scripts/**, data/universe.json, requirements.txt, .github/workflows/update.yml]
+    paths: [scripts/**, data/universe.json, data/funds.json, requirements.txt, .github/workflows/update.yml]
   workflow_dispatch:
 
 permissions:

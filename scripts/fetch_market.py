@@ -106,11 +106,13 @@ def stock(meta):
 
 def main():
     uni = load("universe.json", None)
-    prev = load("market.json", {"stocks": {}, "indices": {}})
+    prev = load("market.json", {})
+    fd = load("funds.json", {"themes": [], "single": [], "leverage": []})
+    uni["funds"] = [{"t": f["code"] + ".KS"} for k in ("themes", "single", "leverage") for f in fd[k]] + [{"t": "GC=F"}]
     trend = load("target_history.json", {})
-    res = {"updatedAt": now.isoformat(timespec="seconds"), "stocks": {}, "indices": {}}
+    res = {"updatedAt": now.isoformat(timespec="seconds"), "stocks": {}, "indices": {}, "funds": {}}
     ok = 0
-    for group, fn in (("stocks", stock), ("indices", index)):
+    for group, fn in (("stocks", stock), ("indices", index), ("funds", index)):
         for m in uni[group]:
             t = m["t"]
             try:
@@ -125,10 +127,10 @@ def main():
                     trend.setdefault(t, {})[now.strftime("%Y-%m-%d")] = [tg["mean"], d["price"]]
             except Exception as e:
                 print(f"{t:10} FAILED {type(e).__name__} {e}")
-                if t in prev[group]:
+                if t in prev.get(group, {}):
                     res[group][t] = {**prev[group][t], "stale": True}
             time.sleep(1)
-    total = len(uni["stocks"]) + len(uni["indices"])
+    total = sum(len(uni[g]) for g in ("stocks", "indices", "funds"))
     res["ok"], res["total"] = ok, total
     if ok < total / 2:
         sys.exit(f"수집 성공 {ok}/{total}: 절반 미만이라 기존 데이터를 유지합니다")

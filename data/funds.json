@@ -1,0 +1,493 @@
+{
+ "reviewedAt": "2026-12-31T00:28:28+09:00",
+ "sources": {
+  "br": {
+   "name": "BlackRock 2027 Global Investment Outlook (2026-12-01)",
+   "url": "https://www.blackrock.com/us/individual/insights/blackrock-investment-institute/outlook"
+  },
+  "ms": {
+   "name": "Morgan Stanley 2027 투자 전망 (2026-11-18)",
+   "url": "https://www.morganstanley.com/insights/articles/stock-market-investment-outlook-2027"
+  },
+  "np8": {
+   "name": "뉴스핌, 투자은행의 미국 외 투자 전략 (2026-12-23)",
+   "url": "http://www.newspim.com/news/view/20261223001080"
+  },
+  "np9": {
+   "name": "뉴스핌, 2027년 금값 전망 (2026-12-24)",
+   "url": "http://www.newspim.com/news/view/20261224000875"
+  },
+  "inv": {
+   "name": "InVenture 기관별 2027 전망 정리",
+   "url": "https://inventure.com.ua/en/analytics/investments/global-investment-outlook-for-2027:-what-goldman-sachs-blackrock-j.p.-morgan-ubs-and-others-expect"
+  },
+  "jpm": {
+   "name": "J.P. Morgan 2027 Market Outlook (2026-12-07)",
+   "url": "https://www.jpmorgan.com/insights/global-research/outlook/market-outlook"
+  },
+  "asia": {
+   "name": "아시아투데이, 우리투자증권 S클래스·연금 ETF (2026-09-03)",
+   "url": "https://www.asiatoday.co.kr/kn/view.php?key=20260903010001518"
+  },
+  "isa": {
+   "name": "뉴스핌, 우리투자증권 전용 S클래스와 ISA (2026-04-01)",
+   "url": "https://www.newspim.com/news/view/20260401001358"
+  },
+  "hk": {
+   "name": "한국경제, 단일종목 레버리지 점검 (2026-12-26)",
+   "url": "https://www.hankyung.com/article/2026122493436"
+  },
+  "fsc": {
+   "name": "금융위원회, 단일종목 레버리지 투자 요건",
+   "url": "https://www.fsc.go.kr/no010101/87403?curPage=14"
+  },
+  "fidf": {
+   "name": "피델리티 글로벌 금융주 자산운용보고서 (2026-09-08)",
+   "url": "https://www.fidelityinternational.com/legal/documents/KR-ko/qam.KR-ko.KR.D-44611.pdf"
+  },
+  "hw": {
+   "name": "뉴스핌, 한화 글로벌헬스케어 (2026-11-26)",
+   "url": "https://www.newspim.com/news/view/20261126000203"
+  },
+  "big2": {
+   "name": "매일일보, 우리반도체BIG2플러스 (2026-09-02)",
+   "url": "https://www.m-i.kr/news/articleView.html?idxno=1409170"
+  },
+  "big2s": {
+   "name": "펀드 S클래스 확인: 우리반도체BIG2플러스",
+   "url": "https://www.funetf.co.kr/product/fund/view/K55107DJ4711"
+  },
+  "hws": {
+   "name": "펀드 S클래스 확인: 한화글로벌헬스케어",
+   "url": "https://www.funetf.co.kr/product/fund/view/KR5213AP7605"
+  },
+  "kbs": {
+   "name": "펀드 S-P클래스 확인: KB인디아",
+   "url": "https://www.funetf.co.kr/product/fund/view/K55223BJ0660"
+  },
+  "sjs": {
+   "name": "펀드 S클래스 확인: 삼성일본인덱스",
+   "url": "https://www.funetf.co.kr/product/fund/view/K55105B77549"
+  },
+  "ims": {
+   "name": "펀드 S클래스 확인: iM에셋월드골드",
+   "url": "https://www.funetf.co.kr/product/fund/view/KR5366AO8484"
+  },
+  "eo": {
+   "name": "ETF 보수: etfofficial",
+   "url": "https://www.etfofficial.com/etf/241180"
+  },
+  "k5": {
+   "name": "KODEX 삼성전자단일종목레버리지 상품 정보",
+   "url": "https://www.samsungfund.com/etf/product/view.do?id=2ETFV5"
+  },
+  "k6": {
+   "name": "KODEX SK하이닉스단일종목레버리지 상품 정보",
+   "url": "https://www.samsungfund.com/etf/product/view.do?id=2ETFV6"
+  },
+  "etfp": {
+   "name": "ETF 보수: 연금 테마 목록",
+   "url": "https://www.etfofficial.com/themes/pension"
+  },
+  "eo540": {
+   "name": "ACE 엔비디아채권혼합 상품 정보",
+   "url": "https://www.etfofficial.com/etf/448540"
+  },
+  "eo770": {
+   "name": "TIGER 테슬라채권혼합Fn 상품 정보",
+   "url": "https://www.etfofficial.com/etf/447770"
+  }
+ },
+ "themes": [
+  {
+   "id": "us",
+   "asset": "미국 대형주",
+   "code": "379800",
+   "etf": "KODEX 미국S&P500",
+   "fee": 0.0062,
+   "why": "기관들이 가장 폭넓게 선호한 시장이지만 상위 기술주 비중이 큽니다.",
+   "risk": "기술주 쏠림과 환율 변동이 부담입니다. 뱅가드는 기술주 고평가를 경고했습니다.",
+   "views": [
+    {
+     "firm": "블랙록",
+     "text": "비중확대로 상향",
+     "src": "br"
+    },
+    {
+     "firm": "모건스탠리",
+     "text": "미국을 포함한 글로벌 주식 선호",
+     "src": "ms"
+    },
+    {
+     "firm": "골드만삭스",
+     "text": "12개월 총수익률 +16% 예상",
+     "src": "np8"
+    }
+   ]
+  },
+  {
+   "id": "power",
+   "asset": "전력·AI 인프라",
+   "code": "487230",
+   "etf": "KODEX 미국AI전력핵심인프라",
+   "fee": 0.45,
+   "why": "AI 투자의 병목이 칩에서 전력망과 발전 설비로 옮겨간다는 전망입니다.",
+   "risk": "AI 투자가 줄면 함께 흔들릴 수 있는 테마입니다.",
+   "views": [
+    {
+     "firm": "골드만삭스",
+     "text": "발전, 전기장비, 산업 인프라 강조",
+     "src": "inv"
+    },
+    {
+     "firm": "JP모건",
+     "text": "인프라에 긍정적",
+     "src": "inv"
+    },
+    {
+     "firm": "UBS",
+     "text": "에너지와 인프라의 장기 기회",
+     "src": "inv"
+    },
+    {
+     "firm": "블랙록",
+     "text": "인프라와 전기화를 장기 선호",
+     "src": "br"
+    }
+   ]
+  },
+  {
+   "id": "gold",
+   "asset": "금",
+   "code": "411060",
+   "etf": "ACE KRX금현물",
+   "fee": 0.19,
+   "why": "여러 기관이 2027년 말 금값 목표를 제시했습니다.",
+   "risk": "세계금협회는 현 수준에서 위아래 5% 안팎의 박스권을 예상했고, 블랙록은 금의 분산 효과가 약해졌다고 봤습니다.",
+   "views": [
+    {
+     "firm": "골드만삭스",
+     "text": "연말 4,650달러",
+     "src": "np9"
+    },
+    {
+     "firm": "JP모건",
+     "text": "연말 4,600달러",
+     "src": "np9"
+    },
+    {
+     "firm": "UBS",
+     "text": "5,000달러 재탈환",
+     "src": "np9"
+    },
+    {
+     "firm": "소시에테제네랄",
+     "text": "5,000달러 재탈환",
+     "src": "np9"
+    },
+    {
+     "firm": "모건스탠리",
+     "text": "원자재 중 최선호",
+     "src": "ms"
+    }
+   ]
+  },
+  {
+   "id": "em",
+   "asset": "신흥국",
+   "code": "195980",
+   "etf": "PLUS 신흥국MSCI(합성 H)",
+   "fee": 0.5,
+   "why": "달러 약세와 아시아 반도체 공급망이 기회로 꼽혔습니다.",
+   "risk": "미국 금리가 더 오르거나 달러가 강해지면 자금이 빠질 수 있습니다.",
+   "views": [
+    {
+     "firm": "골드만삭스",
+     "text": "12개월 총수익률 +21% 예상",
+     "src": "np8"
+    },
+    {
+     "firm": "모건스탠리",
+     "text": "일본과 함께 상승 여력이 가장 큼",
+     "src": "ms"
+    },
+    {
+     "firm": "뱅크오브아메리카",
+     "text": "달러 약세 때 자금 유입 예상",
+     "src": "np8"
+    }
+   ]
+  },
+  {
+   "id": "health",
+   "asset": "헬스케어",
+   "code": "453640",
+   "etf": "KODEX 미국S&P500헬스케어",
+   "fee": 0.25,
+   "why": "반도체 조정기에 대안으로 거론되는 업종입니다.",
+   "risk": "약가 정책과 비만 치료제 가격 하락이 부담입니다.",
+   "views": [
+    {
+     "firm": "JP모건",
+     "text": "주식 가운데 유망 업종으로 제시",
+     "src": "jpm"
+    },
+    {
+     "firm": "UBS",
+     "text": "장기 기회로 제시",
+     "src": "inv"
+    },
+    {
+     "firm": "골드만삭스",
+     "text": "바이오 분야 강조",
+     "src": "inv"
+    }
+   ]
+  },
+  {
+   "id": "jp",
+   "asset": "일본",
+   "code": "241180",
+   "etf": "TIGER 일본니케이225",
+   "fee": 0.35,
+   "why": "골드만삭스가 제시한 지역 가운데 기대수익률이 가장 높습니다.",
+   "risk": "원/엔 환율에 따라 수익이 달라집니다.",
+   "views": [
+    {
+     "firm": "골드만삭스",
+     "text": "토픽스 12개월 총수익률 +24% 예상",
+     "src": "np8"
+    },
+    {
+     "firm": "모건스탠리",
+     "text": "신흥국과 함께 상승 여력이 가장 큼",
+     "src": "ms"
+    }
+   ]
+  },
+  {
+   "id": "eu",
+   "asset": "유럽",
+   "code": "195930",
+   "etf": "TIGER 유로스탁스50(합성 H)",
+   "fee": 0.24,
+   "why": "금융·헬스케어 등 전통 업종 비중이 커 AI 도입 수혜가 기대됩니다.",
+   "risk": "모건스탠리는 유로화가 다른 통화보다 약할 것으로 봤습니다.",
+   "views": [
+    {
+     "firm": "UBS",
+     "text": "미국보다 유로존 주식 선호",
+     "src": "inv"
+    },
+    {
+     "firm": "JP모건",
+     "text": "유럽 주식에 긍정적",
+     "src": "inv"
+    }
+   ]
+  },
+  {
+   "id": "in",
+   "asset": "인도",
+   "code": "453810",
+   "etf": "KODEX 인도Nifty50",
+   "fee": 0.19,
+   "why": "내수 성장이 탄탄하고 미국 기술주와 상관관계가 낮다는 평가입니다.",
+   "risk": "선호 의견을 확인한 기관이 한 곳뿐입니다.",
+   "views": [
+    {
+     "firm": "블랙록",
+     "text": "내수 성장과 분산 효과 평가",
+     "src": "np8"
+    }
+   ]
+  },
+  {
+   "id": "cash",
+   "asset": "달러 단기채",
+   "code": "329750",
+   "etf": "TIGER 미국달러단기채권액티브",
+   "fee": 0.3,
+   "why": "변동성이 작은 대기 자금용 대상입니다.",
+   "risk": "원/달러 환율이 내리면 손실이 날 수 있습니다. 이 ETF는 미국 단기 국채만 담지 않습니다.",
+   "views": [
+    {
+     "firm": "블랙록",
+     "text": "단기 미국 국채 비중확대",
+     "src": "br"
+    }
+   ]
+  }
+ ],
+ "single": [
+  {
+   "code": "448330",
+   "etf": "KODEX 삼성전자채권혼합",
+   "stock": "삼성전자",
+   "mix": "삼성전자 약 25%, 나머지 국내 채권",
+   "fee": 0.07,
+   "src": "etfp"
+  },
+  {
+   "code": "0177N0",
+   "etf": "KODEX 삼성전자SK하이닉스채권혼합50",
+   "stock": "삼성전자·SK하이닉스",
+   "mix": "두 종목 합계 약 50%, 나머지 채권",
+   "fee": 0.07,
+   "src": "etfp"
+  },
+  {
+   "code": "448540",
+   "etf": "ACE 엔비디아채권혼합",
+   "stock": "엔비디아",
+   "mix": "엔비디아 약 39%, 나머지 국내 채권",
+   "fee": 0.07,
+   "src": "eo540"
+  },
+  {
+   "code": "447770",
+   "etf": "TIGER 테슬라채권혼합Fn",
+   "stock": "테슬라",
+   "mix": "테슬라 약 32%, 나머지 채권",
+   "fee": 0.25,
+   "src": "eo770"
+  }
+ ],
+ "leverage": [
+  {
+   "code": "0193W0",
+   "etf": "KODEX 삼성전자단일종목레버리지",
+   "stock": "삼성전자",
+   "fee": 0.29,
+   "src": "k5"
+  },
+  {
+   "code": "0193T0",
+   "etf": "KODEX SK하이닉스단일종목레버리지",
+   "stock": "SK하이닉스",
+   "fee": 0.29,
+   "src": "k6"
+  }
+ ],
+ "funds": [
+  {
+   "name": "우리반도체BIG2플러스(채권혼합) S",
+   "theme": "단일종목 집중",
+   "desc": "삼성전자·SK하이닉스 15~30%, 채권 약 70%",
+   "y1": 55.8,
+   "y3": 89.3,
+   "asof": "2026-08-31",
+   "basis": "펀드 전체",
+   "fee": null,
+   "feeAll": null,
+   "src": "big2",
+   "ssrc": "big2s"
+  },
+  {
+   "name": "피델리티 글로벌 금융주 S",
+   "theme": "유럽·금융",
+   "desc": "세계 금융주에 투자하는 재간접 펀드",
+   "y1": 15.04,
+   "y3": 70.05,
+   "asof": "2026-09-08",
+   "basis": "S클래스",
+   "fee": 0.407,
+   "feeAll": 1.565,
+   "src": "fidf",
+   "ssrc": "fidf"
+  },
+  {
+   "name": "한화 글로벌헬스케어 S",
+   "theme": "헬스케어",
+   "desc": "제약·바이오 약 66%",
+   "y1": 8.72,
+   "y3": 25.44,
+   "asof": "2026-11-23",
+   "basis": "모펀드",
+   "fee": null,
+   "feeAll": null,
+   "src": "hw",
+   "ssrc": "hws"
+  },
+  {
+   "name": "KB 인디아 S-P",
+   "theme": "인도",
+   "desc": "인도 주식, 연금계좌용 클래스",
+   "y1": null,
+   "y3": null,
+   "asof": null,
+   "basis": null,
+   "fee": null,
+   "feeAll": null,
+   "src": null,
+   "ssrc": "kbs"
+  },
+  {
+   "name": "삼성 일본인덱스 H S",
+   "theme": "일본",
+   "desc": "일본 지수 추종, 환헤지",
+   "y1": null,
+   "y3": null,
+   "asof": null,
+   "basis": null,
+   "fee": null,
+   "feeAll": null,
+   "src": null,
+   "ssrc": "sjs"
+  },
+  {
+   "name": "iM에셋 월드골드 H S",
+   "theme": "금",
+   "desc": "금 관련 재간접, 환헤지",
+   "y1": null,
+   "y3": null,
+   "asof": null,
+   "basis": null,
+   "fee": null,
+   "feeAll": null,
+   "src": null,
+   "ssrc": "ims"
+  }
+ ],
+ "gs": [
+  [
+   "일본 토픽스",
+   24
+  ],
+  [
+   "MSCI 신흥국",
+   21
+  ],
+  [
+   "S&P 500",
+   16
+  ]
+ ],
+ "gold": [
+  {
+   "firm": "UBS",
+   "target": 5000,
+   "src": "np9"
+  },
+  {
+   "firm": "소시에테제네랄",
+   "target": 5000,
+   "src": "np9"
+  },
+  {
+   "firm": "골드만삭스",
+   "target": 4650,
+   "src": "np9"
+  },
+  {
+   "firm": "JP모건",
+   "target": 4600,
+   "src": "np9"
+  },
+  {
+   "firm": "ING",
+   "target": 4500,
+   "src": "np9"
+  }
+ ]
+}
