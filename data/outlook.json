@@ -1,5 +1,5 @@
 {
- "reviewedAt": "2026-12-31T00:07:46+09:00",
+ "reviewedAt": "2026-12-31T07:24:12+09:00",
  "sources": {
   "beste": {
    "name": "Aktiencheck 집계 (2026-12-30)",
@@ -68,6 +68,14 @@
   "jpm": {
    "name": "J.P. Morgan 2027 Market Outlook (2026-12-07)",
    "url": "https://www.jpmorgan.com/insights/global-research/outlook/market-outlook"
+  },
+  "rosen": {
+   "name": "price-target.com, 로젠블래트 알파벳 목표가 (2026-12-30)",
+   "url": "https://price-target.com/2026/12/30/181923/"
+  },
+  "calls": {
+   "name": "News Minimalist, 애널리스트 의견 모음 (2026-12-02)",
+   "url": "https://www.newsminimalist.com/articles/wednesdays-top-analyst-calls-spacex-nvidia-broadcom-amgen-phillips-66-alphabet-7f0d9ac2"
   }
  },
  "stocks": {
@@ -126,6 +134,13 @@
      "prev": null,
      "d": "2026-12",
      "src": "beste"
+    },
+    {
+     "firm": "미즈호",
+     "pt": 475,
+     "prev": 530,
+     "d": "2026-12-02",
+     "src": "calls"
     }
    ]
   },
@@ -168,6 +183,20 @@
      "prev": null,
      "d": "2026-12",
      "src": "beste"
+    },
+    {
+     "firm": "로젠블래트",
+     "pt": 380,
+     "prev": 410,
+     "d": "2026-12-30",
+     "src": "rosen"
+    },
+    {
+     "firm": "베어드",
+     "pt": 383,
+     "prev": null,
+     "d": "2026-12-02",
+     "src": "calls"
     }
    ]
   },
@@ -1121,6 +1150,11 @@
    "d": "2026-12-30",
    "text": "신한투자증권이 삼성전자 목표가를 45만 원에서 32만 원으로, SK하이닉스를 300만 원에서 190만 원으로 낮췄습니다. 매수 의견은 유지했습니다.",
    "src": "vlsi"
+  },
+  {
+   "d": "2026-12-30",
+   "text": "로젠블래트가 알파벳 목표가를 410달러에서 380달러로 낮췄습니다. 매수 의견은 유지했습니다.",
+   "src": "rosen"
   },
   {
    "d": "2026-12-18",
