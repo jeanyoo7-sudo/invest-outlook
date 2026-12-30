@@ -48,19 +48,31 @@ def history(tk):
     return [[d.strftime("%Y-%m-%d"), num(c, 2)] for d, c in h["Close"].items()]
 
 
+def append_latest(hist, info):
+    """일봉이 늦게 반영되는 경우 최신 체결가로 보완한다."""
+    ts, last = info.get("regularMarketTime"), num(info.get("regularMarketPrice"), 2)
+    if not (ts and last):
+        return
+    tz = timezone(timedelta(milliseconds=info.get("gmtOffSetMilliseconds") or 0))
+    day = datetime.fromtimestamp(ts, tz).strftime("%Y-%m-%d")
+    if day > hist[-1][0]:
+        hist.append([day, last])
+    elif day == hist[-1][0]:
+        hist[-1][1] = last
+
+
+def index(meta):
+    tk = yf.Ticker(meta["t"])
+    hist = history(tk)
+    append_latest(hist, optional("index info", lambda: tk.info, {}))
+    return {"price": hist[-1][1], "priceDate": hist[-1][0], "hist": hist}
+
+
 def stock(meta):
     tk = yf.Ticker(meta["t"])
     hist = history(tk)
     info = retry(lambda: tk.info)
-    # 일봉이 늦게 반영되는 경우 최신 체결가로 보완
-    ts, last = info.get("regularMarketTime"), num(info.get("regularMarketPrice"), 2)
-    if ts and last:
-        tz = timezone(timedelta(milliseconds=info.get("gmtOffSetMilliseconds") or 0))
-        day = datetime.fromtimestamp(ts, tz).strftime("%Y-%m-%d")
-        if day > hist[-1][0]:
-            hist.append([day, last])
-        elif day == hist[-1][0]:
-            hist[-1][1] = last
+    append_latest(hist, info)
     out = {
         "price": hist[-1][1], "priceDate": hist[-1][0], "hist": hist,
         "currency": info.get("currency"),
@@ -87,21 +99,8 @@ def stock(meta):
         return [{k: (v if isinstance(v, str) else int(v)) for k, v in row.items() if k != "index"}
                 for row in tk.recommendations.to_dict("records")]
 
-    def actions():
-        cut = (now - timedelta(days=45)).replace(tzinfo=None)
-        r = []
-        print(f"  actions raw: {len(tk.upgrades_downgrades)} rows, {tk.upgrades_downgrades.index.max()}, {list(tk.upgrades_downgrades.columns)}")
-        for d, row in tk.upgrades_downgrades.iterrows():
-            if d.replace(tzinfo=None) < cut:
-                continue
-            r.append({"d": d.strftime("%Y-%m-%d"), "firm": row.get("Firm"), "grade": row.get("ToGrade"),
-                      "from": row.get("FromGrade"), "act": row.get("Action"),
-                      "pt": num(row.get("currentPriceTarget"), 2) or None, "prev": num(row.get("priorPriceTarget"), 2) or None})
-        return sorted(r, key=lambda a: a["d"], reverse=True)[:12]
-
     out["eps"] = optional("eps", eps, {})
     out["recs"] = optional("recs", recs, [])
-    out["actions"] = optional("actions", actions, [])
     return out
 
 
@@ -111,17 +110,17 @@ def main():
     trend = load("target_history.json", {})
     res = {"updatedAt": now.isoformat(timespec="seconds"), "stocks": {}, "indices": {}}
     ok = 0
-    for group, fn in (("stocks", stock), ("indices", None)):
+    for group, fn in (("stocks", stock), ("indices", index)):
         for m in uni[group]:
             t = m["t"]
             try:
-                d = fn(m) if fn else (lambda h: {"price": h[-1][1], "priceDate": h[-1][0], "hist": h})(history(yf.Ticker(t)))
+                d = fn(m)
                 d["fetchedAt"] = res["updatedAt"]
                 res[group][t] = d
                 ok += 1
                 tg = d.get("target", {})
                 print(f"{t:10} {d['priceDate']} {d['price']} target={tg.get('mean')} n={d.get('analysts')} "
-                      f"eps={d.get('eps', {}).get('+1y')} act={len(d.get('actions', []))}")
+                      f"eps={d.get('eps', {}).get('+1y')}")
                 if tg.get("mean"):
                     trend.setdefault(t, {})[now.strftime("%Y-%m-%d")] = [tg["mean"], d["price"]]
             except Exception as e:

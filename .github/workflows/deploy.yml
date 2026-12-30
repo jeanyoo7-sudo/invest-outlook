@@ -1,0 +1,39 @@
+name: 웹페이지 배포
+
+on:
+  push:
+    branches: [main]
+    paths: [site/**, data/**, .github/workflows/deploy.yml]
+  workflow_run:
+    workflows: ["시세·컨센서스 업데이트"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    # 비공개 저장소에서는 Pages를 쓸 수 없어 공개 전환 전까지 건너뜀
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: mkdir -p site/data && cp data/*.json site/data/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
