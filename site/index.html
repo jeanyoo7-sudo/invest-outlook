@@ -11,8 +11,10 @@
 <body>
 <header class="top">
   <div class="stamp" id="stamp" role="status">불러오는 중</div>
+  <nav class="tabs" role="tablist" aria-label="자료 종류"><button role="tab" id="tab-stock" data-v="stock" aria-controls="v-stock" aria-selected="true">단일종목</button><button role="tab" id="tab-fund" data-v="fund" aria-controls="v-fund" aria-selected="false" tabindex="-1">펀드</button></nav>
 </header>
 <main id="app">
+<div id="v-stock" role="tabpanel" aria-labelledby="tab-stock">
   <h1>기관 전망 기반 유망 종목</h1>
   <p class="lead" id="lead"></p>
   <section class="tiles" id="tiles" aria-label="시장 지표"></section>
@@ -26,8 +28,8 @@
     </div>
     <p class="note">종목을 누르면 주가 추이와 목표가, 이익 추정치를 볼 수 있습니다.</p>
     <div class="split">
-      <div class="scroll"><table id="rank"></table></div>
-      <aside id="detail" aria-live="polite"></aside>
+      <div class="scroll"><table id="rank" class="pick"></table></div>
+      <aside id="detail" class="panel" aria-live="polite"></aside>
     </div>
   </section>
 
@@ -57,8 +59,30 @@
     <ul id="src" class="src"></ul>
     <p class="note">시세와 컨센서스는 Yahoo Finance에서 가져옵니다. 이 페이지는 공개된 전망을 정리한 참고 자료이며 투자 권유가 아닙니다. 투자 판단과 결과의 책임은 투자자 본인에게 있습니다.</p>
   </section>
+</div>
+<div id="v-fund" role="tabpanel" aria-labelledby="tab-fund" hidden>
+  <h1>우리투자증권에서 살 수 있는 유망 펀드</h1>
+  <p class="lead" id="flead"></p>
+  <section aria-labelledby="f1" style="margin-top:0">
+    <h2 id="f1">국제 금융기관이 선호하는 투자 대상과 ETF</h2>
+    <p class="note">기관은 투자 대상을 추천했고, 그 대상에 투자하는 국내 상장 ETF는 이 페이지에서 연결했습니다. 기관이 해당 ETF를 직접 추천한 것은 아닙니다. 줄을 누르면 기관별 의견을 볼 수 있습니다.</p>
+    <div class="split"><div class="scroll"><table id="frank" class="pick"></table></div><aside id="fdetail" class="panel" aria-live="polite"></aside></div>
+  </section>
+  <section aria-labelledby="f2"><h2 id="f2">기관 예상치</h2><div class="two"><figure id="gs"></figure><figure id="gold"></figure></div></section>
+  <section aria-labelledby="f3"><h2 id="f3">단일종목에 집중하는 상품</h2>
+    <p class="note">채권을 섞어 주가 변동을 줄인 ETF입니다. 특정 종목에 비중이 몰려 있어 그 종목이 내리면 함께 내립니다.</p>
+    <div class="scroll"><table id="fsingle"></table></div>
+    <h3>매수에 주의할 레버리지 상품</h3><p class="note" id="levnote"></p>
+    <div class="scroll"><table id="flev"></table></div></section>
+  <section aria-labelledby="f4"><h2 id="f4">우리투자증권 전용 S클래스 펀드</h2>
+    <p class="note" id="snote"></p><div class="scroll"><table id="ffund"></table></div></section>
+  <section aria-labelledby="f5"><h2 id="f5">읽는 방법과 출처</h2>
+    <p class="note">ETF 가격과 수익률은 Yahoo Finance 종가 기준이며 분배금은 포함하지 않습니다. 순서는 긍정적인 의견을 낸 기관 수로 정했고, 같으면 최근 1년 수익률이 높은 순입니다. 투자 권유가 아닌 참고 자료이며, 가입 전에 우리투자증권에서 판매 여부, 위험등급, 보수를 확인해 주세요. 펀드는 원금 손실이 날 수 있고 예금자보호 대상이 아닙니다.</p>
+    <ul id="fsrc" class="src"></ul></section>
+</div>
 </main>
 <div id="tip" role="tooltip" hidden></div>
 <script src="app.js"></script>
+<script src="fund.js"></script>
 </body>
 </html>

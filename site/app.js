@@ -1,4 +1,4 @@
-const dw = () => Math.max(270, Math.min(560, $("#detail").clientWidth - 36));
+const dw = () => Math.max(270, Math.min(560, ($("#v-fund").hidden ? $("#detail") : $("#fdetail")).clientWidth - 36));
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const clamp = x => Math.max(0, Math.min(1, x));
@@ -15,6 +15,14 @@ const FACTORS = [
   ["agree", "전망 일치도", 15, "최고 목표가와 최저 목표가의 차이를 중앙값으로 나눈 값입니다. 0에 가까울수록 높고 100% 이상이면 0점입니다."],
   ["mom", "주가 추세", 15, "200일 평균 대비 현재가입니다. +10% 이상이면 만점, -20% 이하면 0점입니다."],
 ];
+
+const STAMP = {};
+let MK, view = "stock";
+function stamp() {
+  if (!MK) return;
+  const old = Date.now() - new Date(MK.updatedAt) > 20 * 36e5, rv = STAMP[view];
+  $("#stamp").innerHTML = `<span>마지막 업데이트 <b>${kst(MK.updatedAt)}</b>${old ? " (갱신 지연)" : ""}</span><span>매일 <b>08:17</b>, <b>21:47</b> 업데이트 (한국시간)</span>${rv ? `<span>기관 전망 확인 ${kst(rv)}</span>` : ""}`;
+}
 
 let rows = [], market = "ALL", sel = null, O, H;
 
@@ -107,7 +115,7 @@ function trendChart(r) {
   return `<h3>평균 목표가 추이</h3><svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="평균 목표가 추이"><path d="${path(pts)}" fill="none" stroke="var(--s1)" stroke-width="2"/><circle cx="${l[0]}" cy="${l[1]}" r="4" fill="var(--s1)"/><text class="k" x="${l[0] + 9}" y="${l[1] + 4}">${short(v.at(-1), r.market)}</text>${pts.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="transparent" data-tip="${e[i][0]}: ${money(v[i], r.market)}"/>`).join("")}<text x="30" y="${Hh - 3}">${e[0][0].slice(5)}</text><text x="${l[0]}" y="${Hh - 3}" text-anchor="end">${e.at(-1)[0].slice(5)}</text></svg>`;
 }
 
-const link = k => O.sources[k] ? `<a href="${esc(O.sources[k].url)}" target="_blank" rel="noopener">출처</a>` : "";
+const link = (k, S = O.sources) => S[k] ? `<a href="${esc(S[k].url)}" target="_blank" rel="noopener">출처</a>` : "";
 function detail() {
   const r = rows.find(x => x.t === sel), el = $("#detail"); if (!r) { el.innerHTML = ""; return; }
   const c = priceChart(r), q = r.d.recs?.[0], buy = q ? q.strongBuy + q.buy : null, tot = q ? buy + q.hold + q.sell + q.strongSell : null;
@@ -118,15 +126,19 @@ function detail() {
   <dl class="kv"><div><dt>매수 의견</dt><dd>${tot ? `${tot}건 중 ${buy}건` : "-"}</dd></div><div><dt>예상 주가수익비율</dt><dd>${r.d.fpe ? r.d.fpe + "배" : "-"}</dd></div><div><dt>200일 평균 대비</dt><dd>${pct(r.mom)}</dd></div></dl>
   ${epsChart(r)}${trendChart(r)}
   <h3>점수 구성</h3><table class="targets"><tbody>${FACTORS.map(([k, n, w]) => `<tr><td class="a">${n}</td><td><div class="score"><span class="meter"><i style="width:${r.part[k] * 100}%"></i></span>${Math.round(r.part[k] * w)} / ${w}</div></td></tr>`).join("")}</tbody></table>
-  <h3>추천 기관</h3><p class="sub">${r.firms.map(esc).join(", ")} ${[...new Set(r.o.picks.map(p => p.src))].map(link).join(" ")}</p>
+  <h3>추천 기관</h3><p class="sub">${r.firms.map(esc).join(", ")} ${[...new Set(r.o.picks.map(p => p.src))].map(k => link(k)).join(" ")}</p>
   ${tg.length ? `<details ${tg.length < 5 ? "open" : ""}><summary>기관별 목표가 ${tg.length}건</summary><table class="targets"><thead><tr><th class="a">기관</th><th>목표가</th><th>이전</th><th>날짜</th><th></th></tr></thead><tbody>${tg.map(x => `<tr><td class="a">${esc(x.firm)}</td><td>${money(x.pt, r.market)}</td><td>${x.prev ? money(x.prev, r.market) : "-"}</td><td>${esc(x.d.replace(" 보도", ""))}</td><td>${link(x.src)}</td></tr>`).join("")}</tbody></table></details>` : ""}`;
-  const svg = $("#pc"), hov = svg.querySelector(".hov"), hit = svg.querySelector(".hit");
+  bindHover(el, c, r.market);
+}
+
+function bindHover(root, c, m) {
+  const svg = root.querySelector("#pc"), hov = svg.querySelector(".hov"), hit = svg.querySelector(".hit");
   hit.onpointermove = ev => {
     const b = svg.getBoundingClientRect(), X = (ev.clientX - b.left) / b.width * c.W;
     let k = 0; c.p.forEach((p, i) => { if (Math.abs(p[0] - X) < Math.abs(c.p[k][0] - X)) k = i; });
     hov.setAttribute("visibility", "visible"); const [px, py] = c.p[k];
     hov.children[0].setAttribute("x1", px); hov.children[0].setAttribute("x2", px); hov.children[1].setAttribute("cx", px); hov.children[1].setAttribute("cy", py);
-    tip(`${c.h[k][0]} ${money(c.h[k][1], r.market)}`, ev);
+    tip(`${c.h[k][0]} ${money(c.h[k][1], m)}`, ev);
   };
   hit.onpointerleave = () => { hov.setAttribute("visibility", "hidden"); $("#tip").hidden = true; };
 }
@@ -137,7 +149,7 @@ function tip(text, ev) {
 }
 document.addEventListener("pointermove", e => { const d = e.target.closest?.("[data-tip]"); if (d) tip(d.dataset.tip, e); else if (!e.target.closest?.(".hit")) $("#tip").hidden = true; });
 
-function indexChart(el, title, sub, items, now, dom) {
+function indexChart(el, title, sub, items, now, dom, S) {
   const W = Math.max(270, el.clientWidth - 38), L = 100, R = 52, rh = 25, T = 24, Hh = T + items.length * rh + 24, x = v => L + (v - dom[0]) / (dom[1] - dom[0]) * (W - L - R);
   let s = ticks(...dom, W < 400 ? 3 : 5).map(v => `<line x1="${x(v)}" x2="${x(v)}" y1="${T}" y2="${Hh - 22}" stroke="var(--line)"/><text x="${x(v)}" y="${Hh - 5}" text-anchor="middle">${n0(v)}</text>`).join("");
   s += `<line x1="${x(now)}" x2="${x(now)}" y1="${T - 4}" y2="${Hh - 22}" stroke="var(--ink2)" stroke-width="1.5" stroke-dasharray="6 4"/><text class="k" x="${x(now)}" y="${T - 10}" text-anchor="middle">현재 ${n0(now)}</text>`;
@@ -149,15 +161,15 @@ function indexChart(el, title, sub, items, now, dom) {
     if (it.v != null) s += `<circle cx="${x(it.v)}" cy="${y}" r="5" fill="var(--s1)" stroke="var(--surf)" stroke-width="2"/>`;
     s += `<text class="k" x="${W - R + 8}" y="${y + 4}">${n0(main)}</text><rect x="${L}" y="${y - rh / 2}" width="${W - L}" height="${rh}" fill="transparent" data-tip="${esc(it.tip)}"/>`;
   });
-  el.innerHTML = `<figcaption>${title}</figcaption><p class="sub">${sub}</p><svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${title}">${s}</svg><details><summary>표로 보기</summary><table class="targets"><tbody>${items.map(i => `<tr><td class="a">${esc(i.firm)}</td><td>${esc(i.tip.split(": ")[1])}</td><td>${link(i.src)}</td></tr>`).join("")}</tbody></table></details>`;
+  el.innerHTML = `<figcaption>${title}</figcaption><p class="sub">${sub}</p><svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${title}">${s}</svg><details><summary>표로 보기</summary><table class="targets"><tbody>${items.map(i => `<tr><td class="a">${esc(i.firm)}</td><td>${esc(i.tip.split(": ")[1])}</td><td>${link(i.src, S)}</td></tr>`).join("")}</tbody></table></details>`;
 }
 
 async function main() {
   const get = async f => { const r = await fetch(`data/${f}.json?v=${Math.floor(Date.now() / 6e4)}`); if (!r.ok) throw Error(f); return r.json(); };
   const [uni, M, out, hist] = await Promise.all(["universe", "market", "outlook", "target_history"].map(get));
   O = out; H = hist; rows = build(uni, M);
-  const old = Date.now() - new Date(M.updatedAt) > 20 * 36e5;
-  $("#stamp").innerHTML = `<span>마지막 업데이트 <b>${kst(M.updatedAt)}</b>${old ? " (갱신 지연)" : ""}</span><span>매일 <b>08:17</b>, <b>21:47</b> 업데이트 (한국시간)</span><span>기관 전망 확인 ${kst(O.reviewedAt)}</span>`;
+  STAMP.stock = O.reviewedAt; MK = M;
+  stamp();
   const top = m => rows.filter(r => r.market === m && r.firms.length > 1).slice(0, 3).map(r => r.name).join(", ");
   $("#lead").textContent = `지금 점수가 가장 높은 종목은 미국 ${top("US")}, 한국 ${top("KR")}입니다. 국내외 기관의 추천, 목표가, 이익 추정치를 같은 기준으로 비교했고, 두 곳 이상이 추천한 종목만 순위를 매겼습니다.`;
   tiles(uni, M); table();
@@ -175,7 +187,8 @@ async function main() {
     ks.map(k => ({ firm: k.firm, low: k.low, high: k.high, v: k.base, src: k.src, tip: `${k.firm}: ${[k.low && `${n0(k.low)}~${n0(k.high)}`, k.base && `기본 ${n0(k.base)}`].filter(Boolean).join(", ")}` })), kNow, [Math.floor((Math.min(...kv) - 200) / 1000) * 1000, Math.ceil(Math.max(...kv) / 1000) * 1000]);
 
   };
-  charts(); let lastW = innerWidth; addEventListener("resize", () => { if (innerWidth !== lastW) { lastW = innerWidth; charts(); detail(); } });
+  addEventListener("redraw", () => { charts(); detail(); });
+  charts(); let lastW = innerWidth; addEventListener("resize", () => { if (innerWidth !== lastW) { lastW = innerWidth; if (view === "stock") { charts(); detail(); } } });
 
   const g = v => v == null ? "-" : v.toFixed(1) + "%";
   $("#gdp").innerHTML = `<thead><tr><th class="a">기관</th><th>세계</th><th>미국</th><th>한국</th><th>발표</th><th></th></tr></thead><tbody>${O.gdp.map(r => `<tr><td class="a">${esc(r.firm)}</td><td>${g(r.world)}</td><td>${g(r.us)}</td><td>${g(r.kr)}</td><td>${esc(r.d)}</td><td>${link(r.src)}</td></tr>`).join("")}</tbody>`;
@@ -184,4 +197,5 @@ async function main() {
   $("#how").innerHTML = `<p class="note">추천 여러 곳이 겹치고, 이익 추정치가 오르고, 전망이 서로 비슷한 종목에 높은 점수를 줍니다. 배점은 직접 정한 기준이며 과거 수익률로 검증한 값이 아닙니다. 국내와 미국은 추천 자료의 출처가 달라 시장별로 비교하는 편이 정확합니다.</p><div class="scroll"><table><thead><tr><th class="a">항목</th><th>배점</th><th class="a">기준</th></tr></thead><tbody>${FACTORS.map(f => `<tr><td class="a">${f[1]}</td><td>${f[2]}점</td><td class="a">${f[3]}</td></tr>`).join("")}</tbody></table></div>`;
   $("#src").innerHTML = Object.values(O.sources).map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a></li>`).join("");
 }
-main().catch(e => { $("#stamp").textContent = "데이터를 불러오지 못했습니다. 잠시 후 새로고침해 주세요."; console.error(e); });
+const ready = main();
+ready.catch(e => { $("#stamp").textContent = "데이터를 불러오지 못했습니다. 잠시 후 새로고침해 주세요."; console.error(e); });
