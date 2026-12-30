@@ -52,6 +52,15 @@ def stock(meta):
     tk = yf.Ticker(meta["t"])
     hist = history(tk)
     info = retry(lambda: tk.info)
+    # 일봉이 늦게 반영되는 경우 최신 체결가로 보완
+    ts, last = info.get("regularMarketTime"), num(info.get("regularMarketPrice"), 2)
+    if ts and last:
+        tz = timezone(timedelta(milliseconds=info.get("gmtOffSetMilliseconds") or 0))
+        day = datetime.fromtimestamp(ts, tz).strftime("%Y-%m-%d")
+        if day > hist[-1][0]:
+            hist.append([day, last])
+        elif day == hist[-1][0]:
+            hist[-1][1] = last
     out = {
         "price": hist[-1][1], "priceDate": hist[-1][0], "hist": hist,
         "currency": info.get("currency"),
@@ -81,6 +90,7 @@ def stock(meta):
     def actions():
         cut = (now - timedelta(days=45)).replace(tzinfo=None)
         r = []
+        print(f"  actions raw: {len(tk.upgrades_downgrades)} rows, {tk.upgrades_downgrades.index.max()}, {list(tk.upgrades_downgrades.columns)}")
         for d, row in tk.upgrades_downgrades.iterrows():
             if d.replace(tzinfo=None) < cut:
                 continue
