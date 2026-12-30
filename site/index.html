@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>기관 전망 기반 유망 종목</title>
+<meta name="description" content="국내외 금융기관 전망과 애널리스트 컨센서스를 모아 하루 두 번 갱신하는 유망 종목 대시보드">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M2 12l4-5 3 3 5-7' fill='none' stroke='%23257de0' stroke-width='2'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="stamp" id="stamp" role="status">불러오는 중</div>
+</header>
+<main id="app">
+  <h1>기관 전망 기반 유망 종목</h1>
+  <p class="lead" id="lead"></p>
+  <section class="tiles" id="tiles" aria-label="시장 지표"></section>
+
+  <section aria-labelledby="h-rank">
+    <div class="sechead">
+      <h2 id="h-rank">종목 순위</h2>
+      <div class="seg" role="group" aria-label="시장 선택">
+        <button data-m="ALL" aria-pressed="true">전체</button><button data-m="US" aria-pressed="false">미국</button><button data-m="KR" aria-pressed="false">한국</button>
+      </div>
+    </div>
+    <p class="note">종목을 누르면 주가 추이와 목표가, 이익 추정치를 볼 수 있습니다.</p>
+    <div class="split">
+      <div class="scroll"><table id="rank"></table></div>
+      <aside id="detail" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-idx">
+    <h2 id="h-idx">2027년 지수 전망</h2>
+    <div class="two">
+      <figure id="sp"></figure>
+      <figure id="ks"></figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-gdp">
+    <h2 id="h-gdp">2027년 경제성장률 전망</h2>
+    <div class="scroll"><table id="gdp"></table></div>
+    <p class="note">집계 방식이 기관마다 달라 수치를 그대로 비교하기는 어렵습니다. 골드만삭스의 미국 수치는 4분기 기준 전년 대비입니다.</p>
+  </section>
+
+  <section class="two">
+    <div><h2>최근 전망 변경</h2><ul class="news" id="news"></ul></div>
+    <div><h2>기관이 꼽은 위험</h2><ul class="news" id="risks"></ul></div>
+  </section>
+
+  <section aria-labelledby="h-how">
+    <h2 id="h-how">점수 계산 방법</h2>
+    <div id="how"></div>
+    <h3>출처</h3>
+    <ul id="src" class="src"></ul>
+    <p class="note">시세와 컨센서스는 Yahoo Finance에서 가져옵니다. 이 페이지는 공개된 전망을 정리한 참고 자료이며 투자 권유가 아닙니다. 투자 판단과 결과의 책임은 투자자 본인에게 있습니다.</p>
+  </section>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
