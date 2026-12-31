@@ -1,5 +1,5 @@
 {
- "reviewedAt": "2026-12-31T21:22:38+09:00",
+ "reviewedAt": "2027-01-01T08:06:09+09:00",
  "sources": {
   "beste": {
    "name": "Aktiencheck 집계 (2026-12-30)",
@@ -88,6 +88,10 @@
   "jemin": {
    "name": "제민일보, 2027 코스피 전망 (2026-12-31)",
    "url": "https://www.jemin.com/news/articleView.html?idxno=856534"
+  },
+  "kalk": {
+   "name": "Kalkine, 웰스파고 아마존 목표가 (2026-12-15)",
+   "url": "https://kalkine.com/news/retail/amazon-nasdaqamzn-gains-035-as-wells-fargo-lifts-its-target-to-360-and-stifel-picks-the-stock"
   }
  },
  "stocks": {
@@ -346,6 +350,10 @@
     {
      "firm": "윌리엄블레어",
      "src": "beste"
+    },
+    {
+     "firm": "스티펠",
+     "src": "kalk"
     }
    ],
    "targets": [
@@ -355,6 +363,13 @@
      "prev": null,
      "d": "2026-12",
      "src": "ff29"
+    },
+    {
+     "firm": "웰스파고",
+     "pt": 360,
+     "prev": 326,
+     "d": "2026-12-14",
+     "src": "kalk"
     }
    ]
   },
