@@ -1,5 +1,5 @@
 {
- "reviewedAt": "2026-12-31T07:24:12+09:00",
+ "reviewedAt": "2026-12-31T21:22:38+09:00",
  "sources": {
   "br": {
    "name": "BlackRock 2027 Global Investment Outlook (2026-12-01)",
@@ -96,6 +96,10 @@
   "eo770": {
    "name": "TIGER 테슬라채권혼합Fn 상품 정보",
    "url": "https://www.etfofficial.com/etf/447770"
+  },
+  "np1208": {
+   "name": "뉴스핌, 월가 2027년 자산 배분 (2026-12-14)",
+   "url": "https://www.newspim.com/news/view/20261208001233"
   }
  },
  "themes": [
@@ -122,6 +126,11 @@
      "firm": "골드만삭스",
      "text": "12개월 총수익률 +16% 예상",
      "src": "np8"
+    },
+    {
+     "firm": "슈로더",
+     "text": "미국 주식 선호",
+     "src": "np1208"
     }
    ]
   },
@@ -241,6 +250,16 @@
      "firm": "골드만삭스",
      "text": "바이오 분야 강조",
      "src": "inv"
+    },
+    {
+     "firm": "찰스슈왑",
+     "text": "최선호 업종으로 상향",
+     "src": "np1208"
+    },
+    {
+     "firm": "슈로더",
+     "text": "헬스케어 선호",
+     "src": "np1208"
     }
    ]
   },

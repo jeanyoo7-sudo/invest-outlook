@@ -1,5 +1,5 @@
 {
- "reviewedAt": "2026-12-31T07:24:12+09:00",
+ "reviewedAt": "2026-12-31T21:22:38+09:00",
  "sources": {
   "beste": {
    "name": "Aktiencheck 집계 (2026-12-30)",
@@ -76,6 +76,18 @@
   "calls": {
    "name": "News Minimalist, 애널리스트 의견 모음 (2026-12-02)",
    "url": "https://www.newsminimalist.com/articles/wednesdays-top-analyst-calls-spacex-nvidia-broadcom-amgen-phillips-66-alphabet-7f0d9ac2"
+  },
+  "hk31": {
+   "name": "한국경제, 10대 증권사 2027 유망 종목 설문 (2026-12-31)",
+   "url": "https://www.hankyung.com/article/2026123139641"
+  },
+  "sed31": {
+   "name": "서울경제, 월가 은행의 브로드컴 목표가 (2026-12-31)",
+   "url": "https://en.sedaily.com/market/2026/12/31/seven-wall-street-banks-back-broadcom-for-2027-eyeing-up-to"
+  },
+  "jemin": {
+   "name": "제민일보, 2027 코스피 전망 (2026-12-31)",
+   "url": "https://www.jemin.com/news/articleView.html?idxno=856534"
   }
  },
  "stocks": {
@@ -122,25 +134,60 @@
    ],
    "targets": [
     {
-     "firm": "JP모건",
-     "pt": 600,
-     "prev": null,
-     "d": "2026-12",
-     "src": "beste"
-    },
-    {
-     "firm": "뱅크오브아메리카",
-     "pt": 425,
-     "prev": null,
-     "d": "2026-12",
-     "src": "beste"
-    },
-    {
      "firm": "미즈호",
      "pt": 475,
      "prev": 530,
      "d": "2026-12-02",
      "src": "calls"
+    },
+    {
+     "firm": "JP모건",
+     "pt": 600,
+     "prev": 580,
+     "d": "2026-12-30",
+     "src": "sed31"
+    },
+    {
+     "firm": "씨티",
+     "pt": 515,
+     "prev": null,
+     "d": "2026-12-30",
+     "src": "sed31"
+    },
+    {
+     "firm": "웰스파고",
+     "pt": 475,
+     "prev": null,
+     "d": "2026-12-30",
+     "src": "sed31"
+    },
+    {
+     "firm": "모건스탠리",
+     "pt": 470,
+     "prev": null,
+     "d": "2026-12-30",
+     "src": "sed31"
+    },
+    {
+     "firm": "골드만삭스",
+     "pt": 460,
+     "prev": null,
+     "d": "2026-12-30",
+     "src": "sed31"
+    },
+    {
+     "firm": "뱅크오브아메리카",
+     "pt": 425,
+     "prev": null,
+     "d": "2026-12-30",
+     "src": "sed31"
+    },
+    {
+     "firm": "UBS",
+     "pt": 425,
+     "prev": null,
+     "d": "2026-12-30",
+     "src": "sed31"
     }
    ]
   },
@@ -602,6 +649,13 @@
      "prev": null,
      "d": "2026-12-16 보도",
      "src": "macq"
+    },
+    {
+     "firm": "삼성증권",
+     "pt": 360000,
+     "prev": 400000,
+     "d": "2026-12",
+     "src": "segye"
     }
    ]
   },
@@ -682,6 +736,13 @@
      "prev": null,
      "d": "2026-12-16 보도",
      "src": "macq"
+    },
+    {
+     "firm": "삼성증권",
+     "pt": 2200000,
+     "prev": 3000000,
+     "d": "2026-12",
+     "src": "segye"
     }
    ]
   },
@@ -711,6 +772,14 @@
     {
      "firm": "대신증권",
      "src": "etoday"
+    },
+    {
+     "firm": "신한투자증권",
+     "src": "hk31"
+    },
+    {
+     "firm": "NH투자증권",
+     "src": "hk31"
     }
    ],
    "targets": []
@@ -1053,6 +1122,13 @@
    "base": null,
    "high": 6850,
    "src": "sed"
+  },
+  {
+   "firm": "한화투자증권",
+   "low": 5000,
+   "base": 8500,
+   "high": 9300,
+   "src": "jemin"
   }
  ],
  "gdp": [
@@ -1146,6 +1222,21 @@
   }
  ],
  "news": [
+  {
+   "d": "2026-12-31",
+   "text": "국내 10대 증권사 설문에서 8곳이 삼성전자, 5곳이 SK하이닉스, 4곳이 삼성SDI를 2027년 유망 종목으로 꼽았습니다.",
+   "src": "hk31"
+  },
+  {
+   "d": "2026-12-31",
+   "text": "한화투자증권의 2027년 코스피 범위는 5,000~9,300, 연말 목표는 8,500으로 집계됐습니다.",
+   "src": "jemin"
+  },
+  {
+   "d": "2026-12-30",
+   "text": "JP모건이 브로드컴 목표가를 580달러에서 600달러로 올렸습니다.",
+   "src": "sed31"
+  },
   {
    "d": "2026-12-30",
    "text": "신한투자증권이 삼성전자 목표가를 45만 원에서 32만 원으로, SK하이닉스를 300만 원에서 190만 원으로 낮췄습니다. 매수 의견은 유지했습니다.",

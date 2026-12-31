@@ -21,7 +21,7 @@ let MK, view = "stock";
 function stamp() {
   if (!MK) return;
   const old = Date.now() - new Date(MK.updatedAt) > 20 * 36e5, rv = STAMP[view];
-  $("#stamp").innerHTML = `<span>마지막 업데이트 <b>${kst(MK.updatedAt)}</b>${old ? " (갱신 지연)" : ""}</span><span>매일 <b>08:17</b>, <b>21:47</b> 업데이트 (한국시간)</span>${rv ? `<span>기관 전망 확인 ${kst(rv)}</span>` : ""}`;
+  $("#stamp").innerHTML = `<span>마지막 업데이트 <b>${kst(MK.updatedAt)}</b>${old ? " (갱신 지연)" : ""}</span><span>매일 <b>08:20</b>, <b>21:20</b> 무렵 업데이트 (한국시간)</span>${rv ? `<span>기관 전망 확인 ${kst(rv)}</span>` : ""}`;
 }
 
 let rows = [], market = "ALL", sel = null, O, H;
