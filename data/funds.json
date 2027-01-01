@@ -1,5 +1,5 @@
 {
- "reviewedAt": "2027-01-01T08:06:09+09:00",
+ "reviewedAt": "2027-01-01T21:06:06+09:00",
  "sources": {
   "br": {
    "name": "BlackRock 2027 Global Investment Outlook (2026-12-01)",
@@ -108,6 +108,10 @@
   "uob": {
    "name": "UOB 2027년 상반기 투자 전망",
    "url": "https://www.uob.com.sg/assets/web-resources/personal/pdf/invest/market-outlook/1h-2027-investment-outlook.pdf?i_cid=personal-top-menu&vid=na&s_cid=personal-top-menu"
+  },
+  "gs12": {
+   "name": "TechFlow, 골드만삭스 2027 자산배분 정리 (2026-12-01)",
+   "url": "https://www.techflowpost.com/en-US/article/35842/goldman-sachs-2027-asset-allocation-outlook-overweight-stocks-bonds-spx-8700"
   }
  },
  "themes": [
@@ -324,7 +328,7 @@
    "etf": "TIGER 유로스탁스50(합성 H)",
    "fee": 0.24,
    "why": "금융·헬스케어 등 전통 업종 비중이 커 AI 도입 수혜가 기대됩니다.",
-   "risk": "모건스탠리는 유로화가 다른 통화보다 약할 것으로 봤습니다. UOB는 유럽 주식을 비중축소로 낮췄습니다.",
+   "risk": "모건스탠리는 유로화가 다른 통화보다 약할 것으로 봤습니다. 골드만삭스와 UOB는 유럽 주식을 비중축소로 봅니다.",
    "views": [
     {
      "firm": "UBS",
