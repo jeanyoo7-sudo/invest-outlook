@@ -1,5 +1,5 @@
 {
- "reviewedAt": "2027-01-02T08:06:22+09:00",
+ "reviewedAt": "2027-01-02T21:06:05+09:00",
  "sources": {
   "br": {
    "name": "BlackRock 2027 Global Investment Outlook (2026-12-01)",
@@ -116,6 +116,10 @@
   "amu": {
    "name": "Amundi Global Investment Views (2026-12-29)",
    "url": "https://research-center.amundi.com/article/global-investment-views-january-2027"
+  },
+  "np12": {
+   "name": "뉴스핌, 헬스케어 ETF 전략 (2026-12-30)",
+   "url": "https://www.newspim.com/news/view/20261230001035"
   }
  },
  "themes": [
@@ -289,8 +293,8 @@
     },
     {
      "firm": "골드만삭스",
-     "text": "바이오 분야 강조",
-     "src": "inv"
+     "text": "대형 바이오와 미국 제약을 최대 수혜로 제시",
+     "src": "np12"
     },
     {
      "firm": "찰스슈왑",
@@ -316,6 +320,11 @@
      "firm": "아문디",
      "text": "제약 등 방어 업종 선호",
      "src": "amu"
+    },
+    {
+     "firm": "모건스탠리",
+     "text": "의료보험·관리의료 업종 선호",
+     "src": "np12"
     }
    ]
   },

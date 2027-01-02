@@ -1,5 +1,5 @@
 {
- "reviewedAt": "2027-01-02T08:06:22+09:00",
+ "reviewedAt": "2027-01-02T21:06:05+09:00",
  "sources": {
   "beste": {
    "name": "Aktiencheck 집계 (2026-12-30)",
@@ -108,6 +108,10 @@
   "nh": {
    "name": "뉴시안, NH투자증권 2027 전망 (2027-01-02)",
    "url": "https://www.newsian.co.kr/news/articleView.html?idxno=104296"
+  },
+  "brief": {
+   "name": "더브리프뉴스, 2027 코스피 전망 (2027-01-02)",
+   "url": "https://www.thebriefai.kr/news/articleView.html?idxno=14128"
   }
  },
  "stocks": {
@@ -1242,6 +1246,13 @@
    "base": 8500,
    "high": 9300,
    "src": "jemin"
+  },
+  {
+   "firm": "유안타증권",
+   "low": 4000,
+   "base": null,
+   "high": 7300,
+   "src": "brief"
   }
  ],
  "gdp": [
